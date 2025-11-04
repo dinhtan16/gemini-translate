@@ -1,19 +1,19 @@
 "use client";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { FileText, Image as ImageIcon, Languages } from "lucide-react";
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 
 // --- Types ---
 import ImageTranslatorTab from "./image-trans";
 import { ActiveTab } from "./type";
 import LanguageTranslatorTab from "./word-trans";
-import { useApiKey } from "../api-key-setting";
+import { ApiKeyContext } from "@/hooks/use-context";
 
 // --- Main Component ---
 const GeminiTranslator: React.FC = () => {
   const [activeTab, setActiveTab] = useState<ActiveTab>("translate");
 
-  const { apiKey } = useApiKey();
+  const { apiKey } = useContext(ApiKeyContext) || {};
 
   return (
     <div className="min-h-screen bg-background text-foreground p-4 md:p-8 ">
@@ -50,11 +50,11 @@ const GeminiTranslator: React.FC = () => {
             </TabsTrigger>
           </TabsList>
           <TabsContent value="translate" className="mt-6">
-            <LanguageTranslatorTab apiKey={apiKey} />
+            <LanguageTranslatorTab apiKey={apiKey || ""} />
           </TabsContent>
           <TabsContent value="image" className="mt-6">
             <ImageTranslatorTab
-              apiKey={apiKey}
+              apiKey={apiKey || ""}
               isActive={activeTab === "image"}
             />
           </TabsContent>

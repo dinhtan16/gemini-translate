@@ -11,6 +11,7 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 import { Home, Key } from "lucide-react";
+import { useSearchParams } from "next/navigation";
 // Bỏ import hook usePathname vì nó là của Next.js
 // import { usePathname } from "next/navigation";
 
@@ -31,7 +32,7 @@ const items = [
 export function AppSidebar() {
   // Lấy đường dẫn URL hiện tại bằng `window.location.pathname`
   // thay vì hook `usePathname` của Next.js
-  const pathname = window.location.pathname;
+  const searchParams = useSearchParams();
 
   return (
     <Sidebar>
@@ -42,7 +43,7 @@ export function AppSidebar() {
             <SidebarMenu>
               {items.map((item) => {
                 // Kiểm tra xem item có đang active không
-                const isActive = pathname === item.url;
+                const isActive = searchParams.get("pathname") === item.url;
 
                 return (
                   <SidebarMenuItem key={item.title}>

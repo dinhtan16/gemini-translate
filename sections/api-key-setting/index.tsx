@@ -1,8 +1,7 @@
 "use client";
-import React, { useState, useEffect, createContext, useContext } from "react";
-import { Key, CheckCircle, AlertCircle, Sparkles } from "lucide-react";
+import { AlertCircle, CheckCircle, Key, Sparkles } from "lucide-react";
+import React, { useContext } from "react";
 
-// --- Shadcn/ui Imports (Chỉ các component cần cho trang Settings) ---
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
@@ -16,28 +15,11 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ApiKeyContext } from "@/hooks/use-context";
 
-// Hook tùy chỉnh để dễ dàng truy cập context
-export const useApiKey = () => {
-  const context = useContext(ApiKeyContext);
-  if (!context) {
-    throw new Error("useApiKey must be used within an ApiKeyProvider");
-  }
-  return context;
-};
-
-/**
- * Component Provider: Quản lý trạng thái và logic của API key
- */
-
-// --- Page Components ---
-
-/**
- * Trang Cài Đặt API Key (Đây là UI)
- */
 const SettingsPage: React.FC = () => {
-  // Lấy trạng thái và hàm xử lý từ context
+  const context = useContext(ApiKeyContext);
+
   const { tempApiKey, apiStatus, setTempApiKey, handleSaveApiKey } =
-    useApiKey();
+    context || {};
 
   return (
     <Card className="">
@@ -61,7 +43,7 @@ const SettingsPage: React.FC = () => {
                 id="api-key"
                 type="password"
                 value={tempApiKey}
-                onChange={(e) => setTempApiKey(e.target.value)}
+                onChange={(e) => setTempApiKey?.(e.target.value)}
                 placeholder="Nhập Google Gemini API Key của bạn"
               />
             </div>

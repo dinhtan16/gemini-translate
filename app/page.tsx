@@ -1,7 +1,6 @@
-import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import GeminiTranslator from "@/sections/translate-form";
-import { AppSidebar } from "@/sections/sidebar";
 
+export const dynamic = "force-dynamic";
 export default function Home() {
   return (
     <div className="">
